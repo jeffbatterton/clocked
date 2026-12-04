@@ -327,7 +327,7 @@ async function showTimers(secret) {
       const sub = c.waiting && !macOnline
         ? `<div class="sub waiting">${HOURGLASS}${c.waiting} · waiting for Mac</div>`
         : c.running
-          ? `<div class="sub">Running ${longClock(running)} · since ${timeOfDay(c.running.start)}</div>`
+          ? `<div class="sub">Running ${longClock(running)}</div>`
           : `<div class="sub">${total ? "Stopped" : "Not started today"}</div>`;
       return `
         <div class="row${c.running ? " on" : ""}">
