@@ -325,7 +325,7 @@ async function showTimers(secret) {
       const running = c.running ? (now - c.running.start) / 1000 : 0;
       const total = c.today + (c.running ? (now - Math.max(c.running.start, startOfToday())) / 1000 : 0);
       const sub = c.waiting && !macOnline
-        ? `<div class="sub waiting">${HOURGLASS}${c.waiting} · waiting for Mac</div>`
+        ? `<div class="sub waiting">${HOURGLASS}${c.waiting}</div>`
         : c.running
           ? `<div class="sub">Running ${longClock(running)}</div>`
           : `<div class="sub">${total ? "Stopped" : "Not started today"}</div>`;
