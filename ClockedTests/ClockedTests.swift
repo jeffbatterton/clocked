@@ -450,3 +450,70 @@ struct ClaudeToolTests {
         #expect(result.text.contains(#""actual" : "2:16""#))
     }
 }
+
+@MainActor
+struct RemoteTests {
+    /// Made by remote/app.js's openBox and seal with the secret 0, 1, … 31 and a nonce of sevens.
+    private let secret = Data((0..<32).map(UInt8.init))
+    private let sealedByWebApp = "BwcHBwcHBwcHBwcHWl5I5VfG7bpMJaSbdWC4bmLB1lqpcGKrzqQMoNgLen6eUFU+jFwVc8J+7nJmIhcHK9hJkDwaG9/gMFXL7vlptWxV4TFNZr/PV0h2KZsaHtdUMRs8k6hiWAqYG0VbXozOjQOeWRGVJi+Wh9bHflj3YD7S"
+
+    @Test func boxMatchesTheWebApp() throws {
+        let box = RemoteBox(secret: secret)
+        #expect(box.id == "fed81322069fa97846a629166fb1bafa")
+
+        let command = try box.open(RemoteCommand.self, from: sealedByWebApp)
+        #expect(command.type == "stop")
+        #expect(command.company == "C0FFEE00-0000-0000-0000-000000000000")
+        #expect(command.session == nil)
+        #expect(command.date == Date(timeIntervalSince1970: 1_764_800_000))
+    }
+
+    @Test func sealedStateOpensAgain() throws {
+        let box = RemoteBox(secret: secret)
+        let state = RemoteState(mac: "Mac", day: "2026-12-03", applied: 4, away: "asleep", companies: [
+            .init(id: "A", name: "Acme", color: 0, today: 120, running: .init(session: "S", start: 1_764_800_000_000)),
+        ])
+        #expect(try box.open(RemoteState.self, from: box.seal(state)) == state)
+        #expect(throws: (any Error).self) { try RemoteBox(secret: Data(count: 32)).open(RemoteState.self, from: box.seal(state)) }
+    }
+
+    @Test func pairingCodeSurvivesTheURL() {
+        let code = Data.random(count: 16)
+        #expect(Data(base64URL: code.base64URL) == code)
+        #expect(!code.base64URL.contains(where: { "+/=".contains($0) }))
+    }
+
+    private func makeStore() -> TimeStore {
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString)
+            .appendingPathComponent("data.json")
+        return TimeStore(fileURL: url, ticking: false)
+    }
+
+    @Test func stopTappedWhileAsleepEndsAtTheTap() throws {
+        let store = makeStore()
+        let acme = store.addCompany(name: "Acme", colorIndex: 0)
+        let tap = Date().addingTimeInterval(-3600)
+        let session = try #require(store.start(acme.id, at: tap.addingTimeInterval(-1800)))
+        #expect(session.start == tap.addingTimeInterval(-1800))
+
+        store.stop(acme.id, at: tap)
+        #expect(store.session(session.id)?.end == tap)
+    }
+
+    @Test func remoteTimesStayInBounds() throws {
+        let store = makeStore()
+        let acme = store.addCompany(name: "Acme", colorIndex: 0)
+        let first = try #require(store.start(acme.id, at: Date().addingTimeInterval(-600)))
+        // A stop from before the session started ends it where it began.
+        store.stop(acme.id, at: Date().addingTimeInterval(-3600))
+        #expect(store.session(first.id)?.end == first.start)
+
+        // A start from before the last session ended begins where it ended; one from the future, now.
+        let second = try #require(store.start(acme.id, at: Date().addingTimeInterval(-7200)))
+        #expect(second.start == first.start)
+        store.stop(acme.id)
+        let third = try #require(store.start(acme.id, at: Date().addingTimeInterval(3600)))
+        #expect(third.start <= Date())
+    }
+}

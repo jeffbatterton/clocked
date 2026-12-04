@@ -25,6 +25,8 @@ final class TimeStore {
     @ObservationIgnored private var fileURL: URL
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var isSwapping = false
+    /// Called after every change is saved, so the phone remote can pass it on.
+    @ObservationIgnored var onChange: (() -> Void)?
 
     /// Test drive saves next to the real data, which it never touches.
     private var testDriveFileURL: URL {
@@ -96,22 +98,25 @@ final class TimeStore {
     // MARK: Timer
 
     /// Starts the company's timer, leaving any other company's timer running. Returns the new
-    /// session, or nil if the company's timer was already running.
+    /// session, or nil if the company's timer was already running. A start from the phone
+    /// remote can be earlier than now, but never before the company's last session ended.
     @discardableResult
-    func start(_ companyID: UUID, source: Session.Source = .timer) -> Session? {
+    func start(_ companyID: UUID, at date: Date = Date(), source: Session.Source = .timer) -> Session? {
         guard running(for: companyID) == nil else { return nil }
-        let session = Session(companyID: companyID, start: Date(), source: source)
+        let lastEnd = sessions.filter { $0.companyID == companyID }.compactMap(\.end).max() ?? .distantPast
+        let session = Session(companyID: companyID, start: min(max(date, lastEnd), Date()), source: source)
         sessions.append(session)
         now = Date()
         save()
         return session
     }
 
-    /// Stops the company's timer and returns the session it finished.
+    /// Stops the company's timer and returns the session it finished. A stop from the phone
+    /// remote can be earlier than now, such as when it was tapped while the Mac was asleep.
     @discardableResult
-    func stop(_ companyID: UUID) -> Session? {
+    func stop(_ companyID: UUID, at date: Date = Date()) -> Session? {
         guard let i = sessions.lastIndex(where: { $0.isRunning && $0.companyID == companyID }) else { return nil }
-        sessions[i].end = Date()
+        sessions[i].end = min(max(date, sessions[i].start), Date())
         now = Date()
         save()
         return sessions[i]
@@ -413,5 +418,6 @@ final class TimeStore {
         } catch {
             NSLog("Clocked: could not save \(fileURL.path): \(error)")
         }
+        onChange?()
     }
 }

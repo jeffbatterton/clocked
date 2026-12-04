@@ -10,6 +10,7 @@ struct ClockedApp: App {
     @State private var activity: ClaudeActivity
     @State private var router: NotificationRouter
     @State private var socket: MCPSocketServer
+    @State private var remote: Remote
 
     init() {
         let store = TimeStore(testDrive: Preferences.shared.testDrive)
@@ -18,11 +19,13 @@ struct ClockedApp: App {
         let server = MCPServer(tools: ClaudeTools(store: store, prefs: .shared, activity: activity))
         let socket = MCPSocketServer { server.handle($0) }
         let router = NotificationRouter(activity: activity)
+        let remote = Remote(store: store, prefs: .shared)
         _store = State(initialValue: store)
         _reminder = State(initialValue: reminder)
         _activity = State(initialValue: activity)
         _router = State(initialValue: router)
         _socket = State(initialValue: socket)
+        _remote = State(initialValue: remote)
         // Not while unit tests run inside the app, so they never use up today's reminder or
         // take the running app's socket.
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
@@ -30,6 +33,7 @@ struct ClockedApp: App {
                 router.start()
                 reminder.start()
                 socket.start()
+                remote.start()
             }
             NotificationCenter.default.addObserver(forName: .claudeToolsChanged, object: nil, queue: .main) { _ in
                 socket.broadcast(MCPServer.toolsChangedMessage)
@@ -67,6 +71,7 @@ struct ClockedApp: App {
                 .environment(store)
                 .environment(prefs)
                 .environment(activity)
+                .environment(remote)
         }
     }
 }

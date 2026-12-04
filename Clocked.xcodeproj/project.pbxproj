@@ -21,10 +21,14 @@
 		45478151F6262073F24F72A8 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7FEA54F4C3E909DFA61BD81 /* TodayView.swift */; };
 		51283F92C5BCB9E38C514786 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 673F02E48EF37C18EFDB4193 /* Theme.swift */; };
 		63F3AE30CBB6C931B0BB7FAA /* TimeFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAADBDBAA19DB89FB08A293B /* TimeFormat.swift */; };
+		6926F185054AF5AF340FF766 /* RemoteBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41E41328CF9564EFEB639ED8 /* RemoteBox.swift */; };
 		774E355D8947FCE56327512C /* MCPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC55545440A65643176B3E6 /* MCPServer.swift */; };
+		969A3C374B92D4D063F78E7B /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C7CE802BD07449E91A2AFCC /* Remote.swift */; };
 		98657345EB7F067C1B58656E /* Rounding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6E0A9A02422CCA4CB2DF0E /* Rounding.swift */; };
 		98996E15B494CE2CBDD5C471 /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3536539FB6869D1322D2BD60 /* MainWindow.swift */; };
+		9C053C02B38C255A6133FA71 /* RemoteSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 139147EB2D71F5BCC2842386 /* RemoteSection.swift */; };
 		9E3251FE2DD1C5114C07ADB5 /* TimeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B713ACB38005132703D8BE0 /* TimeStore.swift */; };
+		A2631F6BB5F8F57ED0BB6E00 /* RemoteRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 124F870A9149B37A1BD16061 /* RemoteRelay.swift */; };
 		A6FD9075BB88A68BBE132BA7 /* ClockedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902AF6C483E212F5687EF696 /* ClockedTests.swift */; };
 		A72C499CF921B4507C250F9D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B5C91A6E5C1D132E03A8C33F /* Assets.xcassets */; };
 		ADB1DA173B3BE7C2875F690E /* ClaudeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39BB0D6A496E3610DBC3794 /* ClaudeSection.swift */; };
@@ -69,7 +73,9 @@
 
 /* Begin PBXFileReference section */
 		0CC55545440A65643176B3E6 /* MCPServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCPServer.swift; sourceTree = "<group>"; };
+		124F870A9149B37A1BD16061 /* RemoteRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteRelay.swift; sourceTree = "<group>"; };
 		12A3C5FEF6341E28E9116DC4 /* clocked-mcp */ = {isa = PBXFileReference; includeInIndex = 0; path = "clocked-mcp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		139147EB2D71F5BCC2842386 /* RemoteSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteSection.swift; sourceTree = "<group>"; };
 		13CBB5C14320D75447EE260E /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		266DA7CF3D2014AE3C1CF365 /* ClaudeTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeTools.swift; sourceTree = "<group>"; };
 		290E20271E837540DE4A1095 /* Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminder.swift; sourceTree = "<group>"; };
@@ -78,6 +84,7 @@
 		3536539FB6869D1322D2BD60 /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
 		3B713ACB38005132703D8BE0 /* TimeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeStore.swift; sourceTree = "<group>"; };
 		3BBD37369D30488CB141DC97 /* MenuBarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPanel.swift; sourceTree = "<group>"; };
+		41E41328CF9564EFEB639ED8 /* RemoteBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteBox.swift; sourceTree = "<group>"; };
 		513D08038D8C5015741501EA /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		5D6E0A9A02422CCA4CB2DF0E /* Rounding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rounding.swift; sourceTree = "<group>"; };
 		64767B9046B86EB5E1BD8ADF /* ClaudeActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeActivity.swift; sourceTree = "<group>"; };
@@ -87,6 +94,7 @@
 		87AAAE1D5662E071FFF39796 /* NotificationRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationRouter.swift; sourceTree = "<group>"; };
 		902AF6C483E212F5687EF696 /* ClockedTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockedTests.swift; sourceTree = "<group>"; };
 		9348516A70577B89B9414E91 /* Clocked.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Clocked.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9C7CE802BD07449E91A2AFCC /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
 		9EEE767A82FFFA63A6EC0F52 /* ClaudeConnections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeConnections.swift; sourceTree = "<group>"; };
 		A7FCC88574FA633BEED45590 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		AAADBDBAA19DB89FB08A293B /* TimeFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeFormat.swift; sourceTree = "<group>"; };
@@ -152,6 +160,7 @@
 				DF2241793714B842EB85803D /* ClockedApp.swift */,
 				4C39ACF07653AFC2B3291128 /* Claude */,
 				0C0CAC4B5A7EDBE9CABB5E13 /* Model */,
+				A2F34B43ABC3DFF8A1D86653 /* Remote */,
 				CD21AE7D0C803FE5FEBBAC60 /* Views */,
 			);
 			path = Clocked;
@@ -165,6 +174,16 @@
 			path = ClockedMCP;
 			sourceTree = "<group>";
 		};
+		A2F34B43ABC3DFF8A1D86653 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				9C7CE802BD07449E91A2AFCC /* Remote.swift */,
+				41E41328CF9564EFEB639ED8 /* RemoteBox.swift */,
+				124F870A9149B37A1BD16061 /* RemoteRelay.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
 		CD21AE7D0C803FE5FEBBAC60 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -174,6 +193,7 @@
 				3536539FB6869D1322D2BD60 /* MainWindow.swift */,
 				3BBD37369D30488CB141DC97 /* MenuBarPanel.swift */,
 				513D08038D8C5015741501EA /* PreferencesView.swift */,
+				139147EB2D71F5BCC2842386 /* RemoteSection.swift */,
 				6E1AEEAECD60ABCBCD59F035 /* Sidebar.swift */,
 				673F02E48EF37C18EFDB4193 /* Theme.swift */,
 				F7FEA54F4C3E909DFA61BD81 /* TodayView.swift */,
@@ -330,6 +350,10 @@
 				FD0CC2082A5CE77CC101EF4E /* Preferences.swift in Sources */,
 				00DC2322A61420886BAE3926 /* PreferencesView.swift in Sources */,
 				BB03D6CA9EA9F0C44C5952D7 /* Reminder.swift in Sources */,
+				969A3C374B92D4D063F78E7B /* Remote.swift in Sources */,
+				6926F185054AF5AF340FF766 /* RemoteBox.swift in Sources */,
+				A2631F6BB5F8F57ED0BB6E00 /* RemoteRelay.swift in Sources */,
+				9C053C02B38C255A6133FA71 /* RemoteSection.swift in Sources */,
 				98657345EB7F067C1B58656E /* Rounding.swift in Sources */,
 				2515FA6B0CC7E97280070441 /* SampleData.swift in Sources */,
 				BB7B377BE5A6C46B919D511F /* Sidebar.swift in Sources */,

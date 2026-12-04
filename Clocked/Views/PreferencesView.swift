@@ -10,7 +10,7 @@ struct PreferencesView: View {
     @State private var pane: Pane = .general
 
     enum Pane: String, CaseIterable, Identifiable {
-        case general, time, reminders, claude
+        case general, time, reminders, remote, claude
         var id: Self { self }
 
         var title: String {
@@ -18,6 +18,7 @@ struct PreferencesView: View {
             case .general: "General"
             case .time: "Time"
             case .reminders: "Reminders"
+            case .remote: "Remote"
             case .claude: "Claude"
             }
         }
@@ -27,6 +28,7 @@ struct PreferencesView: View {
             case .general: "gearshape"
             case .time: "clock"
             case .reminders: "bell"
+            case .remote: "iphone"
             case .claude: "sparkles"
             }
         }
@@ -141,6 +143,9 @@ struct PreferencesView: View {
                 }
                 .disabled(!prefs.reminderEnabled)
             }
+
+        case .remote:
+            RemoteSection()
 
         case .claude:
             ClaudeSection()

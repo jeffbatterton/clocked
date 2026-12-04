@@ -59,6 +59,10 @@ final class Preferences {
     var showClaudeChanges: Bool {
         didSet { defaults.set(showClaudeChanges, forKey: Key.showClaudeChanges) }
     }
+    /// Lets paired phones start and stop timers. Remote does the connecting.
+    var remoteEnabled: Bool {
+        didSet { defaults.set(remoteEnabled, forKey: Key.remoteEnabled) }
+    }
     /// Shows sample data in place of your own. The store does the swapping.
     var testDrive: Bool {
         didSet { defaults.set(testDrive, forKey: Key.testDrive) }
@@ -81,6 +85,7 @@ final class Preferences {
         reminderMinutes = defaults.object(forKey: Key.reminderMinutes) as? Int ?? 5
         claudeCanWrite = defaults.object(forKey: Key.claudeCanWrite) as? Bool ?? true
         showClaudeChanges = defaults.object(forKey: Key.showClaudeChanges) as? Bool ?? true
+        remoteEnabled = defaults.bool(forKey: Key.remoteEnabled)
     }
 
     var rule: RoundingRule {
@@ -125,5 +130,6 @@ final class Preferences {
         static let reminderMinutes = "reminderMinutes"
         static let claudeCanWrite = "claudeCanWrite"
         static let showClaudeChanges = "showClaudeChanges"
+        static let remoteEnabled = "remoteEnabled"
     }
 }

@@ -1,0 +1,106 @@
+/* Clocked Remote: the Mac app's look, sized for the phone. Follows the phone's light or dark setting. */
+
+:root {
+  --bg: #f3f2f7;
+  --card: #fff;
+  --line: #f0f0f3;
+  --ink: #1c1c1e;
+  --secondary: #6e6e73;
+  --live: #e5484d;
+  --start: #30a46c;
+  --waiting: #b26a00;
+  --led-off: #c7c7cc;
+  --badge: #f3f2f7;
+  --link: #0090ff;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e20;
+    --card: #2a2a2d;
+    --line: #333336;
+    --ink: #f5f5f7;
+    --secondary: #98989d;
+    --live: #ff5a5f;
+    --start: #3dbd7d;
+    --waiting: #ffb340;
+    --led-off: #636366;
+    --badge: #3a3a3e;
+    --link: #3aa7ff;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+
+#app {
+  min-height: 100%;
+  padding: calc(env(safe-area-inset-top) + 16px) 0 calc(env(safe-area-inset-bottom) + 20px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Timers */
+
+.banner { margin: 0 16px 12px; background: var(--card); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; font-size: 15px; line-height: 1.35; }
+.banner svg { flex: none; margin-top: 1px; stroke: var(--secondary); }
+.banner span { color: var(--secondary); }
+
+.list { margin: 0 16px; background: var(--card); border-radius: 12px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 0 14px 0 16px; position: relative; }
+.row + .row::before { content: ""; position: absolute; top: 0; left: 38px; right: 0; height: 1px; background: var(--line); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.text { flex: 1; min-width: 0; }
+.name { font-size: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub { font-size: 14px; color: var(--secondary); margin-top: 2px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 4px; }
+.sub.waiting { color: var(--waiting); }
+.time { font-size: 20px; font-variant-numeric: tabular-nums; color: var(--secondary); min-width: 64px; text-align: right; }
+.row.on .time { color: var(--live); font-weight: 600; }
+.row.on .sub:not(.waiting) { color: var(--live); }
+.toggle { flex: none; width: 76px; height: 40px; border: 0; border-radius: 20px; font-weight: 600; font-size: 16px; color: #fff; background: var(--start); cursor: pointer; }
+.row.on .toggle { background: var(--live); }
+.toggle:active { opacity: .7; }
+
+.empty { margin: 40px 32px; text-align: center; color: var(--secondary); font-size: 15px; }
+
+.mac { margin-top: auto; padding: 24px 20px 4px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; color: var(--secondary); }
+.mac .led { width: 8px; height: 8px; border-radius: 50%; background: var(--start); }
+.mac .led.off { background: var(--led-off); }
+
+/* Pairing */
+
+.intro { padding: 48px 28px 0; text-align: center; }
+.icon { width: 96px; height: 96px; margin: 0 auto 26px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .22)); }
+.icon img { display: block; width: 100%; height: 100%; }
+h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+.intro p { color: var(--secondary); font-size: 16px; line-height: 1.35; }
+
+.card { margin-top: 30px; background: var(--card); border-radius: 12px; text-align: left; }
+.card div { display: flex; justify-content: space-between; gap: 12px; padding: 13px 16px; font-size: 16px; }
+.card div + div { border-top: 1px solid var(--line); }
+.card span { color: var(--secondary); text-align: right; }
+
+ol { margin-top: 30px; background: var(--card); border-radius: 12px; text-align: left; list-style: none; counter-reset: step; }
+li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; padding: 13px 16px; font-size: 16px; }
+li + li { border-top: 1px solid var(--line); }
+li::before { content: counter(step); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--badge); color: var(--secondary); font-size: 13px; font-weight: 600; display: grid; place-items: center; margin-top: 1px; }
+
+.tip { margin-top: 30px; background: var(--card); border-radius: 12px; padding: 14px 16px; text-align: left; font-size: 15px; display: flex; gap: 12px; align-items: flex-start; line-height: 1.35; }
+.tip svg { flex: none; margin-top: 1px; stroke: var(--link); }
+
+.actions { margin-top: auto; padding: 24px 20px 0; text-align: center; }
+.primary { width: 100%; height: 52px; border: 0; border-radius: 14px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 17px; cursor: pointer; }
+.primary:disabled { opacity: .5; }
+.secondary { margin-top: 14px; background: none; border: 0; color: var(--secondary); font-size: 15px; cursor: pointer; padding: 6px 12px; }
+.problem { margin-top: 12px; color: var(--live); font-size: 15px; }
