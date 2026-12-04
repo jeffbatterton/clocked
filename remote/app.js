@@ -110,7 +110,6 @@ const escape = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;"
 const ICON = `<div class="icon"><img src="icon.svg" alt=""></div>`;
 const MOON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`;
 const OFFLINE = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
-const HOURGLASS = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10"/></svg>`;
 const SHARE = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`;
 
 // MARK: Not paired
@@ -325,7 +324,7 @@ async function showTimers(secret) {
       const running = c.running ? (now - c.running.start) / 1000 : 0;
       const total = c.today + (c.running ? (now - Math.max(c.running.start, startOfToday())) / 1000 : 0);
       const sub = c.waiting && !macOnline
-        ? `<div class="sub waiting">${HOURGLASS}${c.waiting}</div>`
+        ? `<div class="sub waiting">${c.waiting}</div>`
         : c.running
           ? `<div class="sub">Running ${longClock(running)}</div>`
           : `<div class="sub">${total ? "Stopped" : "Not started today"}</div>`;
