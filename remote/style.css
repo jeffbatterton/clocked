@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 
 #app {
   min-height: 100%;
-  padding: calc(env(safe-area-inset-top) + 16px) 0 calc(env(safe-area-inset-bottom) + 20px);
+  padding: calc(env(safe-area-inset-top) + 40px) 0 calc(env(safe-area-inset-bottom) + 20px);
   display: flex;
   flex-direction: column;
 }
