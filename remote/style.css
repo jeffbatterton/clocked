@@ -74,9 +74,11 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 
 .empty { margin: 40px 32px; text-align: center; color: var(--secondary); font-size: 15px; }
 
-.mac { margin-top: auto; padding: 24px 20px 4px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; color: var(--secondary); }
+.footer { margin-top: auto; padding: 24px 20px 4px; text-align: center; color: var(--secondary); }
+.mac { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; }
 .mac .led { width: 8px; height: 8px; border-radius: 50%; background: var(--start); }
 .mac .led.off { background: var(--led-off); }
+.version { margin-top: 3px; font-size: 12px; opacity: .6; font-variant-numeric: tabular-nums; }
 
 /* Pairing */
 

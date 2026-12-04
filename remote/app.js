@@ -344,7 +344,10 @@ async function showTimers(secret) {
           <span>Starts and stops still work. They’re applied at the time you tap, once your Mac is back.</span></div>
         </div>`}
       ${list.length ? `<div class="list">${rows}</div>` : `<p class="empty">Add a company in Clocked on your Mac.</p>`}
-      <div class="mac"><span class="led${macOnline ? "" : " off"}"></span>${escape(state.mac)} · ${macOnline ? "online" : (asleep ? "asleep" : "offline") + away}</div>`;
+      <div class="footer">
+        <div class="mac"><span class="led${macOnline ? "" : " off"}"></span>${escape(state.mac)} · ${macOnline ? "online" : (asleep ? "asleep" : "offline") + away}</div>
+        ${window.CLOCKED_VERSION ? `<div class="version">v${escape(window.CLOCKED_VERSION)}</div>` : ""}
+      </div>`;
   }
 
   app.onclick = async (event) => {

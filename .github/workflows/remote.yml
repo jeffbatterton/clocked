@@ -24,6 +24,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # The version under the Mac's name: 1.<how many commits have changed the remote>.
+      - run: echo "window.CLOCKED_VERSION = \"1.$(git rev-list --count HEAD -- remote)\";" > remote/version.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
